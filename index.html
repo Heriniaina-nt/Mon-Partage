@@ -4,42 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Partage de fichiers</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit&family=Outfit&display=swap" rel="stylesheet">
 <style>
-:root{--nuit:#17153f;--encre:#221f57;--papier:#fff6e9;--corail:#ff6b4a;--menthe:#3ee0b0;--lilas:#b7a6ff}
+:root{--h:'Outfit';--f:'Outfit';--bg:#2a0f45;--c:rgba(255,255,255,.13);--t:#fff;--a:#ffd166;--sur:#2a0f45;--r:28px;--bord:1px solid rgba(255,255,255,.25);--o:0 20px 50px rgba(0,0,0,.3)}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;font:16px/1.6 Figtree,system-ui,sans-serif;color:var(--papier);background:linear-gradient(130deg,#17153f,#35206b,#17153f,#0f3f55);background-size:300% 300%;animation:fond 18s ease infinite;padding:24px 16px}
-@keyframes fond{50%{background-position:100% 50%}}
-main{max-width:560px;margin:auto}
-h1{font:800 clamp(1.7rem,7vw,2.6rem)/1.2 Unbounded,sans-serif;text-align:center;margin:8px 0 12px}
-h2{font:600 1.1rem Unbounded,sans-serif;margin-bottom:12px}
+body{min-height:100vh;font:16px/1.6 var(--f),system-ui,sans-serif;color:var(--t);background:var(--bg);padding:28px 16px;overflow-x:hidden}
+main{max-width:520px;margin:auto}
+h1{font:800 clamp(1.9rem,8vw,2.8rem)/1.15 var(--h),sans-serif;text-align:center;margin:16px 0 10px}
+h2{font:700 1.15rem var(--h),sans-serif;margin-bottom:14px}
 .centre{text-align:center}
-.orbite{position:relative;width:180px;height:180px;margin:auto;display:grid;place-items:center}
-.orbite::before{content:"";position:absolute;inset:14px;border:2px dashed var(--lilas);border-radius:50%;animation:tour 20s linear infinite}
-#icone{font-size:72px;animation:flotte 3s ease-in-out infinite}
-.sat{position:absolute;inset:0;animation:tour 9s linear infinite;font-size:26px}
-.sat i{position:absolute;top:0;left:75px;font-style:normal}
-.sat i+i{top:auto;bottom:0}
-@keyframes tour{to{transform:rotate(360deg)}}
-@keyframes flotte{50%{transform:translateY(-12px) rotate(4deg)}}
-.carte{background:var(--papier);color:var(--nuit);border-radius:28px 28px 28px 6px;padding:24px;margin-top:20px;box-shadow:10px 10px 0 var(--corail);animation:entre .6s cubic-bezier(.2,1.4,.4,1)}
-@keyframes entre{from{opacity:0;transform:scale(.9)}}
-button{font:700 1rem Figtree,sans-serif;border:0;border-radius:99px;padding:13px 22px;cursor:pointer;background:var(--nuit);color:var(--papier);transition:transform .2s}
+.orbite{position:relative;width:150px;height:150px;margin:auto;display:grid;place-items:center}
+.orbite::before{content:"";position:absolute;inset:18px;border:var(--bord);border-radius:50%;background:var(--c);box-shadow:var(--o)}
+#icone{position:relative;font-size:56px;animation:flotte 3s ease-in-out infinite}
+.sat{position:absolute;inset:0;animation:tour 10s linear infinite}
+.sat i{position:absolute;top:-6px;left:64px;font-style:normal}
+.sat i+i{top:auto;bottom:-6px}
+.carte{margin-top:24px;padding:24px;background:var(--c);border:var(--bord);border-radius:var(--r);box-shadow:var(--o);animation:entre .7s ease}
+button{font:700 .95rem var(--f),sans-serif;color:var(--t);background:var(--c);border:var(--bord);border-radius:var(--r);padding:11px 18px;cursor:pointer;transition:transform .2s}
 button:hover{transform:translateY(-3px)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--menthe);outline-offset:2px}
-button:disabled{opacity:.5;cursor:wait}
-.gros{width:100%;font-size:1.15rem;padding:18px;background:linear-gradient(100deg,var(--corail) 35%,#ffb199 50%,var(--corail) 65%);background-size:250% 100%;color:var(--nuit);animation:brille 2.5s linear infinite}
-@keyframes brille{from{background-position:100% 0}to{background-position:-50% 0}}
-input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--lilas);border-radius:14px;margin:4px 0 12px;background:#fff;color:var(--nuit)}
-label{font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+button:disabled{opacity:.5}
+.gros,#form button{width:100%;padding:17px;background:var(--a);color:var(--sur)}
+input{width:100%;font:inherit;color:var(--t);background:var(--bg);border:var(--bord);border-radius:var(--r);padding:12px;margin:6px 0 14px}
 ul{list-style:none;padding:0}
-li{padding:14px 0;border-top:2px dashed var(--lilas);overflow-wrap:anywhere}
-li button{font-size:.85rem;padding:7px 14px;margin:6px 6px 0 0}
 ol{padding-left:20px}
-#etat{margin-top:14px;font-weight:700;text-align:center;min-height:1.6em}
-.lien{background:none;color:var(--papier);text-decoration:underline;display:block;margin:28px auto}
+li{overflow-wrap:anywhere;padding:5px 0}
+#liste li{border-bottom:var(--bord);padding:14px 0}
+#liste button{font-size:.82rem;margin:8px 6px 0 0}
+#nom{overflow-wrap:anywhere}
+#oublier{margin-top:16px;width:100%}
+#etat{margin-top:16px;text-align:center;font-weight:700}
+.lien{display:block;margin:26px auto}
+@keyframes flotte{50%{transform:translateY(-10px)}}
+@keyframes tour{to{transform:rotate(360deg)}}
+@keyframes entre{from{opacity:0;transform:translateY(24px)}}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:linear-gradient(135deg,#2a0f45,#b0306b,#ff8a5c,#234e8c);background-size:300% 300%;animation:ciel 14s ease infinite}@keyframes ciel{50%{background-position:100% 100%}}.carte{backdrop-filter:blur(18px)}input{background:rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -75,6 +76,7 @@ ol{padding-left:20px}
   <button class="gros" id="ajout">➕ Ajouter des fichiers</button>
   <input type="file" id="choix" multiple hidden>
   <ul id="liste"></ul>
+  <button id="oublier">Oublier mes accès sur ce téléphone</button>
 </section>
 
 <p id="etat" role="status"></p>
@@ -246,22 +248,28 @@ $('proprio').onclick=()=>{
   $('icone').textContent='🔐';
   const h=location.hostname;
   if(h.endsWith('.github.io'))$('depot').value=h.split('.')[0]+'/'+(location.pathname.split('/')[1]||h);
+  try{
+    const a=JSON.parse(localStorage.getItem('partage-acces'));
+    if(a){[$('depot').value,$('token').value,$('mdp').value]=a;$('form').requestSubmit()}
+  }catch(e){}
 };
 $('form').onsubmit=e=>{
   e.preventDefault();
   occupe(async()=>{
     dire('Connexion…');
     depot=$('depot').value.trim();token=$('token').value.trim();
-    const base=await crypto.subtle.importKey('raw',te.encode($('mdp').value),'PBKDF2',false,['deriveKey']);
+    const base=await crypto.subtle.importKey('raw',te.encode($('mdp').value.trim()),'PBKDF2',false,['deriveKey']);
     maitre=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:te.encode('partage:'+depot.toLowerCase())},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
     branche=(await gh('')).default_branch;
     fichiers=await charger(branche);
     $('connexion').hidden=true;$('gestion').hidden=false;
     afficher();dire('');
+    try{localStorage.setItem('partage-acces',JSON.stringify([depot,token,$('mdp').value]))}catch(e){}
   });
 };
 $('ajout').onclick=()=>$('choix').click();
 $('choix').onchange=()=>{ajouter([...$('choix').files]);$('choix').value=''};
+$('oublier').onclick=()=>{localStorage.removeItem('partage-acces');location.reload()};
 window.onhashchange=()=>location.reload();
 visiteur();
 </script>
