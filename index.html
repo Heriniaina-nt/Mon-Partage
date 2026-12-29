@@ -64,8 +64,9 @@ body{background:linear-gradient(135deg,#2a0f45,#b0306b,#ff8a5c,#234e8c);backgrou
   <h2>Espace propriétaire</h2>
   <form id="form">
     <label>Dépôt GitHub (nom/depot)<input id="depot" required></label>
-    <label>Clé GitHub (token)<input id="token" type="password" required></label>
-    <label>Votre mot de passe (10 caractères minimum)<input id="mdp" type="password" minlength="10" required></label>
+    <label>Clé GitHub (token)<input id="token" type="password" autocomplete="off" required></label>
+    <label>Votre mot de passe (10 caractères minimum)<input id="mdp" type="password" minlength="10" autocomplete="new-password" required></label>
+    <label><input type="checkbox" style="width:auto" onclick="$('mdp').type=this.checked?'text':'password'"> Voir le mot de passe</label>
     <button>Ouvrir mon espace</button>
   </form>
 </section>
@@ -173,6 +174,16 @@ async function valider(action){
   await envoi('/git/refs/heads/'+branche,{sha:c.sha},'PATCH');
   fichiers=liste;
 }
+async function reinitialiser(){
+  const tete=(await gh('/git/ref/heads/'+branche)).object.sha;
+  const commit=await gh('/git/commits/'+tete);
+  const tout=await gh('/git/trees/'+commit.tree.sha+'?recursive=1');
+  const arbre=tout.tree.filter(x=>x.type==='blob'&&x.path.startsWith('files/')).map(x=>({path:x.path,mode:x.mode,type:'blob',sha:null}));
+  const t=await envoi('/git/trees',{base_tree:commit.tree.sha,tree:arbre});
+  const c=await envoi('/git/commits',{message:'Réinitialisation',tree:t.sha,parents:[tete]});
+  await envoi('/git/refs/heads/'+branche,{sha:c.sha},'PATCH');
+  fichiers=[];
+}
 async function occupe(tache){
   document.querySelectorAll('#gestion button,#form button').forEach(b=>b.disabled=true);
   try{await tache()}catch(e){dire('⚠️ '+e.message)}
@@ -261,7 +272,13 @@ $('form').onsubmit=e=>{
     const base=await crypto.subtle.importKey('raw',te.encode($('mdp').value.trim()),'PBKDF2',false,['deriveKey']);
     maitre=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:te.encode('partage:'+depot.toLowerCase())},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
     branche=(await gh('')).default_branch;
-    fichiers=await charger(branche);
+    try{fichiers=await charger(branche)}
+    catch(e){
+      if(e.message!=='Mot de passe incorrect.')throw e;
+      try{localStorage.removeItem('partage-acces')}catch(x){}
+      if(prompt('Mot de passe incorrect. Pour tout effacer (fichiers partagés et liens) et repartir avec le mot de passe saisi, écrivez EFFACER. Sinon, touchez Annuler.')!=='EFFACER')throw e;
+      await reinitialiser();
+    }
     $('connexion').hidden=true;$('gestion').hidden=false;
     afficher();dire('');
     try{localStorage.setItem('partage-acces',JSON.stringify([depot,token,$('mdp').value]))}catch(e){}
